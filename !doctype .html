@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Emergency Signal Interaction</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 24px; }
+    .panel { padding: 16px; border: 1px solid #ddd; border-radius: 12px; max-width: 520px; }
+    button { padding: 12px 14px; border-radius: 10px; border: 1px solid #ccc; cursor: pointer; }
+    #status { margin-top: 12px; font-weight: 700; }
+  </style>
+</head>
+<body>
+  <div class="panel">
+    <h2>🚨 Emergency Signal</h2>
+    <p>버튼을 누르면 상태가 바뀌는 “상호작용” 예시입니다.</p>
+
+    <button id="btn">비상 신호 켜기</button>
+    <div id="status">상태: OFF</div>
+  </div>
+
+  <script>
+    const btn = document.getElementById("btn");
+    const statusEl = document.getElementById("status");
+    let on = false;
+
+    btn.addEventListener("click", () => {
+      on = !on;
+      statusEl.textContent = "상태: " + (on ? "ON" : "OFF");
+      btn.textContent = on ? "비상 신호 끄기" : "비상 신호 켜기";
+      document.title = on ? "🚨 ON" : "OFF";
+    });
+  </script>
+</body>
+</html>
